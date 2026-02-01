@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petite question 🙂</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #fff1f5, #ffe4e6);
+      color: #111827;
+      overflow: hidden;
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 3;
+      width: min(520px, 92vw);
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      padding: 26px;
+      text-align: center;
+    }
+
+    h1 { margin: 0 0 12px; font-size: 24px; }
+    p  { margin: 10px 0; font-size: 16px; line-height: 1.5; }
+
+    .buttons {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    #oui { background: #ef4444; color: white; }
+    #non { background: #f3f4f6; color: #111827; }
+
+    /* BABY CHAOS */
+    .babies {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+
+    .baby {
+      position: absolute;
+      font-size: 36px;
+      animation: dance 0.45s infinite alternate ease-in-out;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.15));
+    }
+
+    @keyframes dance {
+      from { transform: translateY(0) rotate(-12deg) scale(1); }
+      to   { transform: translateY(-24px) rotate(12deg) scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="babies" id="babies"></div>
+
+  <div class="card">
+    <h1 id="title">Saluttt 🙂</h1>
+    <p id="text">
+      Petite question,<br><br>
+      Est-ce que tu voudrais être ma Valentine le 14 février ?
+    </p>
+
+    <div class="buttons" id="buttons">
+      <button id="oui">Oui</button>
+      <button id="non">Non</button>
+    </div>
+  </div>
+
+  <script>
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    const buttons = document.getElementById("buttons");
+    const babiesLayer = document.getElementById("babies");
+
+    function unleashBabies(count = 45) {
+      babiesLayer.innerHTML = "";
+      babiesLayer.style.display = "block";
+
+      for (let i = 0; i < count; i++) {
+        const baby = document.createElement("div");
+        baby.className = "baby";
+        baby.textContent = "👶💃";
+        baby.style.left = Math.random() * 95 + "%";
+        baby.style.top = Math.random() * 90 + "%";
+        baby.style.animationDelay = Math.random() * 0.8 + "s";
+        baby.style.fontSize = (28 + Math.random() * 28) + "px";
+        babiesLayer.appendChild(baby);
+      }
+    }
+
+    document.getElementById("oui").addEventListener("click", () => {
+      title.textContent = "Yayyy 😊💋";
+      text.textContent = "À bientôt à BX :))";
+      buttons.style.display = "none";
+      unleashBabies(50); // 🔥 CHANGE THIS NUMBER FOR MORE CHAOS
+    });
+
+    document.getElementById("non").addEventListener("click", () => {
+      title.textContent = "Pas de problème 🙂";
+      text.textContent = "Merci d’avoir répondu.";
+      buttons.style.display = "none";
+      babiesLayer.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
